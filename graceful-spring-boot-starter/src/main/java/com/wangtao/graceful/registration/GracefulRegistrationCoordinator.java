@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.boot.web.context.ConfigurableWebServerApplicationContext;
+import org.springframework.boot.web.context.WebServerGracefulShutdownLifecycle;
 import org.springframework.boot.web.context.WebServerInitializedEvent;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.SmartLifecycle;
@@ -30,9 +31,9 @@ public class GracefulRegistrationCoordinator implements SmartLifecycle {
     private static final Logger log = LoggerFactory.getLogger(GracefulRegistrationCoordinator.class);
 
     /**
-     * 高于 WebServerGracefulShutdownLifecycle(DEFAULT_PHASE - 1024), 保证关闭时先执行 stop
+     * 比 Web 容器优雅停机高 100, 保证关闭时先注销和等待, 再停止 Web 容器
      */
-    public static final int PHASE = SmartLifecycle.DEFAULT_PHASE - 512;
+    public static final int PHASE = WebServerGracefulShutdownLifecycle.SMART_LIFECYCLE_PHASE + 100;
 
     private final NacosServiceRegistry serviceRegistry;
 
