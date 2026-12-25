@@ -13,6 +13,7 @@
     <module>nacos-consumer</module>
     <module>nacos-config</module>
     <module>gateway</module>
+    <module>graceful-spring-boot-starter</module>
   </modules>
 
   <properties>

@@ -54,6 +54,12 @@
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
     </dependency>
+
+    <dependency>
+      <groupId>com.wangtao</groupId>
+      <artifactId>graceful-spring-boot-starter</artifactId>
+      <version>${project.version}</version>
+    </dependency>
   </dependencies>
 
   <build>
